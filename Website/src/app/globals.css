@@ -1,0 +1,216 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   DESIGN TOKENS
+   ----------------------------------------------------------------------------
+   Palette: deep void blacks with an electric violet → teal accent gradient,
+   reflecting the creative (warm, expressive) and technical (precise, cool)
+   sides of the portfolio. Dark is the default mode; light is an inversion
+   exposed via the [data-theme="light"] attribute on <html>.
+============================================================================ */
+
+:root {
+  /* --- Core surface & text colours (dark mode default) --- */
+  --color-void: #07070a;          /* page background */
+  --color-surface: #0e0e12;       /* card / panel background */
+  --color-surface-2: #15151b;     /* elevated surface */
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.16);
+
+  --color-ink: #ededf0;           /* primary text */
+  --color-ink-muted: #9a9aa3;     /* secondary text */
+  --color-ink-faint: #5d5d66;     /* tertiary / disabled text */
+
+  /* --- Accent gradient: electric violet -> teal --- */
+  --color-accent: #7c5cff;        /* electric violet */
+  --color-accent-2: #3fe0c5;      /* teal */
+  --color-accent-warm: #ff6b6b;   /* sparing third accent for highlights */
+
+  --gradient-signature: linear-gradient(
+    115deg,
+    var(--color-accent) 0%,
+    #9b7bff 35%,
+    var(--color-accent-2) 100%
+  );
+
+  --color-overlay: rgba(7, 7, 10, 0.7);
+  --noise-opacity: 0.035;
+
+  /* --- Motion --- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+
+  color-scheme: dark;
+}
+
+/* Light theme inversion */
+[data-theme="light"] {
+  --color-void: #f7f6f3;
+  --color-surface: #ffffff;
+  --color-surface-2: #f0eee9;
+  --color-border: rgba(10, 10, 15, 0.08);
+  --color-border-strong: rgba(10, 10, 15, 0.16);
+
+  --color-ink: #14141a;
+  --color-ink-muted: #55555f;
+  --color-ink-faint: #93939c;
+
+  --color-overlay: rgba(247, 246, 243, 0.7);
+  --noise-opacity: 0.025;
+
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-void: var(--color-void);
+  --color-surface: var(--color-surface);
+  --color-surface-2: var(--color-surface-2);
+  --color-border: var(--color-border);
+  --color-border-strong: var(--color-border-strong);
+  --color-ink: var(--color-ink);
+  --color-ink-muted: var(--color-ink-muted);
+  --color-ink-faint: var(--color-ink-faint);
+  --color-accent: var(--color-accent);
+  --color-accent-2: var(--color-accent-2);
+  --color-accent-warm: var(--color-accent-warm);
+
+  --font-display: var(--font-inter-tight), sans-serif;
+  --font-sans: var(--font-inter), sans-serif;
+  --font-mono: var(--font-jetbrains), monospace;
+}
+
+/* ============================================================================
+   BASE STYLES
+============================================================================ */
+
+* {
+  border-color: var(--color-border);
+}
+
+html {
+  scroll-behavior: auto; /* Lenis takes over scrolling */
+}
+
+html,
+body {
+  background: var(--color-void);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.4s var(--ease-out-quart), color 0.4s var(--ease-out-quart);
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+/* Visible keyboard focus ring everywhere, respecting the accent palette */
+:focus-visible {
+  outline: 2px solid var(--color-accent-2);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Custom scrollbar (webkit) — slim and unobtrusive */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ink-faint);
+}
+
+/* ============================================================================
+   UTILITY LAYERS
+============================================================================ */
+
+@layer utilities {
+  .text-gradient {
+    background-image: var(--gradient-signature);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  .border-gradient {
+    border: 1px solid transparent;
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+  }
+
+  .glass {
+    background: color-mix(in srgb, var(--color-surface) 55%, transparent);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border: 1px solid var(--color-border);
+  }
+
+  .container-edge {
+    padding-left: clamp(1.25rem, 5vw, 6rem);
+    padding-right: clamp(1.25rem, 5vw, 6rem);
+  }
+
+  .noise-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: var(--noise-opacity);
+    mix-blend-mode: overlay;
+  }
+}
+
+/* Hide scrollbars for horizontally-scrollable rails while keeping them
+   functional (used by the project carousel). */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Respect users who prefer reduced motion: collapse non-essential motion
+   globally as a safety net (components also check this individually). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================================
+   MARQUEE
+   ----------------------------------------------------------------------------
+   Pure-CSS infinite scroll for the Skills section. The track is duplicated
+   in JSX so translating exactly -50% loops seamlessly.
+============================================================================ */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 32s linear infinite;
+}
