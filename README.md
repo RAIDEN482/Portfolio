@@ -137,6 +137,38 @@ npm run start
 
 ---
 
+## 🌐 Deploying to Vercel
+
+This Next.js 15 project is fully configured and ready for seamless deployment on [Vercel](https://vercel.com).
+
+### Option 1: Deploy via Vercel Dashboard (Recommended)
+
+1. Push your code to a Git repository (**GitHub**, **GitLab**, or **Bitbucket**).
+2. Go to [Vercel Dashboard](https://vercel.com/new) and click **"Add New Project"**.
+3. Import your repository.
+4. Vercel will automatically detect **Next.js** framework preset and default build settings:
+   - **Framework Preset**: `Next.js`
+   - **Build Command**: `npm run build` (or `next build`)
+   - **Output Directory**: `.next`
+   - **Install Command**: `npm install` (utilizes included `.npmrc`)
+5. Click **"Deploy"**.
+
+### Option 2: Deploy via Vercel CLI
+
+```bash
+# Install Vercel CLI globally (if not already installed)
+npm i -g vercel
+
+# Log in and deploy preview environment
+vercel
+
+# Deploy to production
+vercel --prod
+```
+
+---
+
+
 ## 🎨 Customizing
 
 ### 1. Update your content
