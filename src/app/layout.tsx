@@ -68,12 +68,25 @@ export const metadata: Metadata = {
     description:
       "Bridging design & technology — video production, graphic design, and technical solutions.",
     siteName: "Elham Rafat Mahmud",
+    // Using the profile photo as the share preview for now. Swap this for a
+    // dedicated 1200×630 OG banner (e.g. a hero screenshot or a designed
+    // card with your name + tagline) once you have one — drop it in
+    // /public/images and update this path.
+    images: [
+      {
+        url: "/images/profile/profile.jpg",
+        width: 800,
+        height: 800,
+        alt: "Elham Rafat Mahmud",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Elham Rafat Mahmud — Creative Multimedia Professional",
     description:
       "Bridging design & technology — video production, graphic design, and technical solutions.",
+    images: ["/images/profile/profile.jpg"],
   },
   robots: {
     index: true,

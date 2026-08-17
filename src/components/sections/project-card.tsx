@@ -58,6 +58,7 @@ export function ProjectCard({ project }: { project: Project }) {
               src={project.image}
               alt={`${project.title} preview`}
               fill
+              loading="lazy"
               sizes="(max-width: 768px) 78vw, 420px"
               className="object-cover scale-110 transition-transform duration-700 ease-out group-hover:scale-125"
             />

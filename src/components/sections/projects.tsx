@@ -70,7 +70,19 @@ export function Projects() {
       return () => tween.kill();
     }, section);
 
-    return () => ctx.revert();
+    // Keep the pin distance in sync if the track's content changes size
+    // after mount (e.g. a project screenshot finishes loading late) or the
+    // window is resized/rotated. Without this, `end` can go stale until the
+    // next full page reload.
+    const resizeObserver = new ResizeObserver(() => {
+      ScrollTrigger.refresh();
+    });
+    resizeObserver.observe(track);
+
+    return () => {
+      resizeObserver.disconnect();
+      ctx.revert();
+    };
   }, [isDesktop]);
 
   return (

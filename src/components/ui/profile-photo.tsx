@@ -16,10 +16,12 @@ import { profile } from "@/lib/data";
 export function ProfilePhoto({ className }: { className?: string }) {
   const [failed, setFailed] = useState(false);
 
+  const wrapperClass = `relative w-[280px] shrink-0 overflow-hidden rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface)] ${className ?? ""}`;
+
   if (failed) {
     return (
       <div
-        className={`flex items-center justify-center rounded-3xl border border-[var(--color-border)] ${className ?? ""}`}
+        className={`flex aspect-[4/5] w-[280px] shrink-0 items-center justify-center rounded-3xl border border-[var(--color-border)]`}
         style={{ background: "var(--gradient-signature)" }}
       >
         <span className="font-display text-5xl font-semibold text-white/90">
@@ -30,18 +32,19 @@ export function ProfilePhoto({ className }: { className?: string }) {
   }
 
   return (
-    <div
-      className={`relative overflow-hidden rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface)] ${className ?? ""}`}
-    >
-      <Image
-        src={profile.photo}
-        alt={profile.name}
-        fill
-        sizes="(max-width: 768px) 80vw, 360px"
-        className="object-cover grayscale-[15%] transition-all duration-700 hover:grayscale-0"
-        onError={() => setFailed(true)}
-        priority
-      />
+    <div className={wrapperClass}>
+      {/* Fixed aspect ratio box — photo never stretches or shrinks */}
+      <div className="aspect-[4/5] w-full">
+        <Image
+          src={profile.photo}
+          alt={profile.name}
+          fill
+          sizes="280px"
+          className="object-cover grayscale-[15%] transition-all duration-700 hover:grayscale-0"
+          onError={() => setFailed(true)}
+          priority
+        />
+      </div>
     </div>
   );
 }

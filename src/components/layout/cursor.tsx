@@ -15,14 +15,21 @@
  */
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useMotionValue, useSpring } from "framer-motion";
+import { motion, useMotionValue, useSpring, animate } from "framer-motion";
 
 type CursorVariant = "default" | "link" | "view" | "drag";
 
+const RING_DEFAULT = "color-mix(in srgb, var(--color-surface) 30%, transparent)";
+const RING_DRAG = "color-mix(in srgb, var(--color-accent) 25%, transparent)";
+
 export function Cursor() {
   const [enabled, setEnabled] = useState(false);
-  const [variant, setVariant] = useState<CursorVariant>("default");
+  // `label` still needs to be React state since it's rendered text content,
+  // but it's the only piece of hover state that goes through React — size
+  // and color are driven imperatively below so repeated hovers over
+  // interactive elements don't trigger a re-render each time.
   const [label, setLabel] = useState("");
+  const labelRef = useRef("");
 
   const mouseX = useMotionValue(-100);
   const mouseY = useMotionValue(-100);
@@ -31,7 +38,13 @@ export function Cursor() {
   const ringX = useSpring(mouseX, springConfig);
   const ringY = useSpring(mouseY, springConfig);
 
+  // Ring size/color are plain motion values, animated imperatively via
+  // Framer's `animate()` — this bypasses React reconciliation entirely.
+  const ringSize = useMotionValue(36);
+  const ringColor = useMotionValue(RING_DEFAULT);
+
   const frame = useRef<number | null>(null);
+  const currentVariant = useRef<CursorVariant>("default");
 
   useEffect(() => {
     const isTouch = window.matchMedia("(pointer: coarse)").matches;
@@ -52,13 +65,31 @@ export function Cursor() {
 
     function handleOver(e: MouseEvent) {
       const target = (e.target as HTMLElement)?.closest("[data-cursor]");
-      if (target) {
-        const cursorType = target.getAttribute("data-cursor") as CursorVariant;
-        setVariant(cursorType || "default");
-        setLabel(target.getAttribute("data-cursor-label") || "");
-      } else {
-        setVariant("default");
-        setLabel("");
+      const cursorType = target
+        ? ((target.getAttribute("data-cursor") as CursorVariant) || "default")
+        : "default";
+      const nextLabel = target ? target.getAttribute("data-cursor-label") || "" : "";
+
+      // Bail out early if nothing actually changed — mouseover bubbles
+      // repeatedly while moving across children of the same target.
+      if (cursorType === currentVariant.current && nextLabel === labelRef.current) {
+        return;
+      }
+      currentVariant.current = cursorType;
+
+      const isExpanded = cursorType === "link" || cursorType === "view";
+      animate(ringSize, isExpanded ? 88 : 36, {
+        duration: 0.35,
+        ease: [0.16, 1, 0.3, 1],
+      });
+      animate(ringColor, cursorType === "drag" ? RING_DRAG : RING_DEFAULT, {
+        duration: 0.35,
+        ease: [0.16, 1, 0.3, 1],
+      });
+
+      if (nextLabel !== labelRef.current) {
+        labelRef.current = nextLabel;
+        setLabel(nextLabel);
       }
     }
 
@@ -70,11 +101,9 @@ export function Cursor() {
       window.removeEventListener("mouseover", handleOver);
       if (frame.current) cancelAnimationFrame(frame.current);
     };
-  }, [mouseX, mouseY]);
+  }, [mouseX, mouseY, ringSize, ringColor]);
 
   if (!enabled) return null;
-
-  const isExpanded = variant === "link" || variant === "view";
 
   return (
     <div className="pointer-events-none fixed inset-0 z-[100] hidden md:block" aria-hidden="true">
@@ -96,18 +125,12 @@ export function Cursor() {
         style={{
           left: ringX,
           top: ringY,
+          width: ringSize,
+          height: ringSize,
+          backgroundColor: ringColor,
           x: "-50%",
           y: "-50%",
         }}
-        animate={{
-          width: isExpanded ? 88 : 36,
-          height: isExpanded ? 88 : 36,
-          backgroundColor:
-            variant === "drag"
-              ? "color-mix(in srgb, var(--color-accent) 25%, transparent)"
-              : "color-mix(in srgb, var(--color-surface) 30%, transparent)",
-        }}
-        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
       >
         {label && (
           <motion.span

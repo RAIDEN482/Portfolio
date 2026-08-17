@@ -15,10 +15,11 @@ import { cn } from "@/lib/utils";
 
 const categories = ["Creative", "Development", "Analysis"] as const;
 
-export function Skills() {
-  // Duplicate the list so the marquee can loop seamlessly.
-  const marqueeItems = [...skills, ...skills];
+// Duplicate the list once, at module scope, so the marquee can loop
+// seamlessly without recomputing this array on every render.
+const marqueeItems = [...skills, ...skills];
 
+export function Skills() {
   return (
     <section id="skills" className="relative py-28 md:py-40">
       <div className="container-edge mx-auto max-w-7xl">

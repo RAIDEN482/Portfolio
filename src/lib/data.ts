@@ -33,7 +33,7 @@ export const profile = {
   tagline: "Bridging Design & Technology",
   location: "Dhaka, Bangladesh",
   university: "University of Information Technology & Sciences (UITS)",
-  email: "hello@elhamrafat.com",
+  email: "elhamrashik9@gmail.com",
   availability: "Open for freelance & collaboration",
   /**
    * Path to your profile photo, relative to /public.
@@ -73,7 +73,7 @@ export const socials: SocialLink[] = [
     href: "https://www.facebook.com/",
     icon: Facebook,
   },
-  { label: "Email", href: "mailto:hello@elhamrafat.com", icon: Mail },
+  { label: "Email", href: "mailto:elhamrashik9@gmail.com", icon: Mail },
 ];
 
 /* ---------------------------------------------------------------------------
@@ -206,17 +206,6 @@ export const projects: Project[] = [
     gradient: ["#3FE0C5", "#7C5CFF"],
   },
   {
-    id: "dsa",
-    title: "DSA — Data Structures & Algorithms",
-    description:
-      "A growing collection of data structure and algorithm implementations — trees, graphs, sorting, and search.",
-    category: "Computer Science",
-    tags: ["DSA", "Problem Solving", "C/C++"],
-    href: "https://github.com/RAIDEN482/DSA",
-    year: "2024",
-    gradient: ["#FF6B6B", "#7C5CFF"],
-  },
-  {
     id: "c-programming",
     title: "C Programming",
     description:
@@ -237,28 +226,6 @@ export const projects: Project[] = [
     href: "https://github.com/RAIDEN482/Gradding-System",
     year: "2023",
     gradient: ["#3FE0C5", "#FFB84D"],
-  },
-  {
-    id: "pop",
-    title: "POP — Programming Practice",
-    description:
-      "Procedural & object-oriented programming exercises sharpening core software engineering fundamentals.",
-    category: "Programming",
-    tags: ["OOP", "Software Engineering"],
-    href: "https://github.com/RAIDEN482/POP",
-    year: "2023",
-    gradient: ["#FF6B6B", "#3FE0C5"],
-  },
-  {
-    id: "brand-reel",
-    title: "Brand Identity Reel",
-    description:
-      "A motion reel combining logo animation, colour grading, and sound design for a series of brand concepts.",
-    category: "Video & Motion",
-    tags: ["Video Editing", "Motion Graphics", "Branding"],
-    href: "https://github.com/RAIDEN482",
-    year: "2025",
-    gradient: ["#7C5CFF", "#FF6B6B"],
   },
   {
     id: "logo-collection",
@@ -286,7 +253,6 @@ export const skills: Skill[] = [
   { name: "After Effects", category: "Creative" },
   { name: "Photoshop", category: "Creative" },
   { name: "Illustrator", category: "Creative" },
-  { name: "Figma", category: "Creative" },
   { name: "Lightroom", category: "Creative" },
   { name: "DaVinci Resolve", category: "Creative" },
   { name: "HTML / CSS", category: "Development" },

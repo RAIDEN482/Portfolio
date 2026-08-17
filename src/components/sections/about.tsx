@@ -32,7 +32,7 @@ export function About() {
         <div className="grid gap-12 lg:grid-cols-[280px_1fr] lg:gap-16">
           {/* Profile photo */}
           <AnimatedSection>
-            <ProfilePhoto className="aspect-[4/5] w-full max-w-xs lg:max-w-none" />
+            <ProfilePhoto />
           </AnimatedSection>
 
           <div className="grid gap-16 md:grid-cols-[1.1fr_1fr] md:gap-12">

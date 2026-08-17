@@ -18,18 +18,43 @@ import { MagneticButton } from "@/components/ui/magnetic-button";
 
 type Status = "idle" | "sending" | "sent";
 
+const MESSAGE_MAX_LENGTH = 1000;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export function Contact() {
   const [status, setStatus] = useState<Status>("idle");
   const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [error, setError] = useState<string | null>(null);
+  // Honeypot: a field real users never see or fill in (hidden off-screen,
+  // not just `display: none`, so it still reads naturally to screen
+  // readers as absent). Bots that auto-fill every input will trip it.
+  const [honeypot, setHoneypot] = useState("");
 
   function handleChange(
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) {
-    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+    const { name, value } = e.target;
+    if (name === "message" && value.length > MESSAGE_MAX_LENGTH) return;
+    setForm((prev) => ({ ...prev, [name]: value }));
   }
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
+    setError(null);
+
+    // Silently drop honeypot submissions instead of showing an error —
+    // no need to tip off a bot that it was caught.
+    if (honeypot) return;
+
+    if (!EMAIL_PATTERN.test(form.email)) {
+      setError("Please enter a valid email address.");
+      return;
+    }
+    if (form.message.trim().length < 10) {
+      setError("Message is a little short — a few more details would help.");
+      return;
+    }
+
     // NOTE: This is a front-end placeholder. Wire this up to your preferred
     // backend (e.g. an API route using Resend/SendGrid, or a form service
     // like Formspree) — see README "Connecting the contact form".
@@ -117,6 +142,27 @@ export function Contact() {
           {/* Right: contact form */}
           <AnimatedSection delay={0.15}>
             <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+              {/* Honeypot field — hidden from real users, catches bots that
+                  auto-fill every input. `aria-hidden` + `tabIndex={-1}` +
+                  off-screen positioning keeps it out of the tab order and
+                  away from screen readers, unlike a bare `display: none`
+                  which some bots skip filling in. */}
+              <div
+                aria-hidden="true"
+                className="absolute -left-[9999px] top-auto h-0 w-0 overflow-hidden"
+              >
+                <label htmlFor="company">Company</label>
+                <input
+                  id="company"
+                  name="company"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                />
+              </div>
+
               <div className="flex flex-col gap-2">
                 <label
                   htmlFor="name"
@@ -167,12 +213,22 @@ export function Contact() {
                   name="message"
                   required
                   rows={4}
+                  maxLength={MESSAGE_MAX_LENGTH}
                   value={form.message}
                   onChange={handleChange}
                   placeholder="Tell me about your project..."
                   className="w-full resize-none border-b border-[var(--color-border)] bg-transparent py-3 text-[var(--color-ink)] outline-none transition-colors placeholder:text-[var(--color-ink-faint)] focus:border-[var(--color-accent-2)]"
                 />
+                <span className="self-end font-mono text-[11px] text-[var(--color-ink-faint)]">
+                  {form.message.length}/{MESSAGE_MAX_LENGTH}
+                </span>
               </div>
+
+              {error && (
+                <p role="alert" className="text-sm text-[var(--color-accent-warm)]">
+                  {error}
+                </p>
+              )}
 
               <div className="mt-3">
                 <MagneticButton
