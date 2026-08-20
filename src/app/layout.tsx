@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/components/layout/theme-provider";
 import { SmoothScrollProvider } from "@/components/layout/smooth-scroll-provider";
 import { Cursor } from "@/components/layout/cursor";
 import { NoiseOverlay } from "@/components/ui/noise-overlay";
+import { ScrollProgress } from "@/components/ui/scroll-progress";
 
 /**
  * Fonts
@@ -74,10 +75,10 @@ export const metadata: Metadata = {
     // /public/images and update this path.
     images: [
       {
-        url: "/images/profile/profile.jpg",
-        width: 800,
-        height: 800,
-        alt: "Elham Rafat Mahmud",
+        url: "/images/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Elham Rafat Mahmud — Creative Multimedia Professional",
       },
     ],
   },
@@ -86,7 +87,7 @@ export const metadata: Metadata = {
     title: "Elham Rafat Mahmud — Creative Multimedia Professional",
     description:
       "Bridging design & technology — video production, graphic design, and technical solutions.",
-    images: ["/images/profile/profile.jpg"],
+    images: ["/images/og-image.jpg"],
   },
   robots: {
     index: true,
@@ -112,6 +113,7 @@ export default function RootLayout({
       >
         <ThemeProvider>
           <SmoothScrollProvider>
+            <ScrollProgress />
             <Cursor />
             <NoiseOverlay />
             {children}

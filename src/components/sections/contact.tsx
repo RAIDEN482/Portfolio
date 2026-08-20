@@ -16,7 +16,7 @@ import { profile, socials } from "@/lib/data";
 import { AnimatedSection } from "@/components/ui/animated-section";
 import { MagneticButton } from "@/components/ui/magnetic-button";
 
-type Status = "idle" | "sending" | "sent";
+type Status = "idle" | "sending" | "sent" | "error";
 
 const MESSAGE_MAX_LENGTH = 1000;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -38,7 +38,7 @@ export function Contact() {
     setForm((prev) => ({ ...prev, [name]: value }));
   }
 
-  function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     setError(null);
 
@@ -55,14 +55,36 @@ export function Contact() {
       return;
     }
 
-    // NOTE: This is a front-end placeholder. Wire this up to your preferred
-    // backend (e.g. an API route using Resend/SendGrid, or a form service
-    // like Formspree) — see README "Connecting the contact form".
     setStatus("sending");
-    setTimeout(() => {
-      setStatus("sent");
-      setForm({ name: "", email: "", message: "" });
-    }, 1000);
+
+    try {
+      // Formspree endpoint — replace YOUR_FORM_ID with your real 8-char form ID
+      // from formspree.io. Free tier handles up to 50 submissions/month.
+      const res = await fetch("https://formspree.io/f/YOUR_FORM_ID", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          message: form.message,
+        }),
+      });
+
+      if (res.ok) {
+        setStatus("sent");
+        setForm({ name: "", email: "", message: "" });
+      } else {
+        const data = await res.json();
+        setError(
+          data?.errors?.[0]?.message ??
+          "Something went wrong. Please try emailing me directly."
+        );
+        setStatus("error");
+      }
+    } catch {
+      setError("Network error — please try again or email me directly.");
+      setStatus("error");
+    }
   }
 
   return (
@@ -70,7 +92,7 @@ export function Contact() {
       <div className="mx-auto max-w-7xl">
         <AnimatedSection>
           <div className="mb-12 flex items-center gap-3">
-            <span className="font-mono text-xs text-[var(--color-accent-2)]">05</span>
+            <span className="font-mono text-xs text-[var(--color-accent-2)]">06</span>
             <span className="h-px flex-1 max-w-16 bg-[var(--color-border-strong)]" />
             <span className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--color-ink-muted)]">
               Contact
@@ -234,7 +256,7 @@ export function Contact() {
                 <MagneticButton
                   as="button"
                   type="submit"
-                  disabled={status !== "idle"}
+                  disabled={status === "sending"}
                   cursorLabel="Send"
                   className="w-full justify-center gap-2 bg-[var(--color-ink)] text-[var(--color-void)] disabled:opacity-60 sm:w-auto"
                 >
@@ -245,6 +267,11 @@ export function Contact() {
                   )}
                   {status === "sending" && "Sending..."}
                   {status === "sent" && "Message sent ✓"}
+                  {status === "error" && (
+                    <>
+                      Try again <Send size={15} />
+                    </>
+                  )}
                 </MagneticButton>
               </div>
 

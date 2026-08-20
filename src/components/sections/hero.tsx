@@ -11,7 +11,7 @@
  */
 
 import { motion } from "framer-motion";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Download } from "lucide-react";
 import { profile } from "@/lib/data";
 import { SplitText } from "@/components/ui/split-text";
 import { MagneticButton } from "@/components/ui/magnetic-button";
@@ -122,6 +122,17 @@ export function Hero() {
             onClick={() => document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" })}
           >
             Get In Touch
+          </MagneticButton>
+
+          {/* Resume download — drop public/resume.pdf to activate */}
+          <MagneticButton
+            href={profile.resumeUrl}
+            cursorLabel="Download"
+            download
+            className="border border-[var(--color-border-strong)] text-[var(--color-ink)] hover:bg-[var(--color-surface)]"
+          >
+            <Download size={15} className="mr-1.5" />
+            Download CV
           </MagneticButton>
         </motion.div>
       </div>

@@ -43,6 +43,12 @@ export const profile = {
    * falls back to an initials placeholder — see About component.
    */
   photo: "/images/profile/profile.jpg",
+  /**
+   * Path to your resume PDF, relative to /public.
+   * Drop your CV at public/resume.pdf and this enables the Download CV
+   * button in the hero section.
+   */
+  resumeUrl: "/resume.pdf",
   subtitle:
     "I craft compelling visuals and build functional digital experiences — from stunning video productions and graphic designs to technical solutions and automation.",
   bio: [
@@ -193,6 +199,7 @@ export const projects: Project[] = [
     href: "https://github.com/RAIDEN482/CV",
     year: "2024",
     gradient: ["#7C5CFF", "#3FE0C5"],
+    image: "/images/projects/cv-site.jpg",
   },
   {
     id: "graphics-lab",
@@ -204,6 +211,7 @@ export const projects: Project[] = [
     href: "https://github.com/RAIDEN482/Graphics_Lab_Elham_Rafat_Mahmud_ID_1056",
     year: "2024",
     gradient: ["#3FE0C5", "#7C5CFF"],
+    image: "/images/projects/graphics-lab.jpg",
   },
   {
     id: "c-programming",
@@ -215,6 +223,7 @@ export const projects: Project[] = [
     href: "https://github.com/RAIDEN482/C-Programming",
     year: "2023",
     gradient: ["#7C5CFF", "#FFB84D"],
+    image: "/images/projects/c-programming.jpg",
   },
   {
     id: "grading-system",
@@ -226,6 +235,7 @@ export const projects: Project[] = [
     href: "https://github.com/RAIDEN482/Gradding-System",
     year: "2023",
     gradient: ["#3FE0C5", "#FFB84D"],
+    image: "/images/projects/grading-system.jpg",
   },
   {
     id: "logo-collection",
@@ -237,35 +247,204 @@ export const projects: Project[] = [
     href: "https://github.com/RAIDEN482",
     year: "2025",
     gradient: ["#3FE0C5", "#FF6B6B"],
+    image: "/images/projects/logo-collection.jpg",
+  },
+];
+
+/* ---------------------------------------------------------------------------
+ * Education & Experience
+ * ------------------------------------------------------------------------- */
+export interface Education {
+  degree: string;
+  institution: string;
+  location?: string;
+  period: string;
+  highlights?: string[];
+}
+
+export const education: Education[] = [
+  {
+    degree: "BSc in Computer Science & Engineering (CSE)",
+    institution: "University of Information Technology & Sciences (UITS)",
+    location: "Dhaka, Bangladesh",
+    period: "2023 – 2027 (Expected)",
+    highlights: ["Computer Graphics", "Data Structures", "Algorithms", "Software Engineering"],
+  },
+  {
+    degree: "Higher Secondary Certificate (HSC), Science",
+    institution: "Mirpur Cantonment Public School & College",
+    location: "Dhaka, Bangladesh",
+    period: "2020 – 2022",
+    highlights: ["GPA 5.00", "President, Photography Club"],
+  },
+  {
+    degree: "Secondary School Certificate (SSC), Science",
+    institution: "Mirpur Cantonment Public School & College",
+    location: "Dhaka, Bangladesh",
+    period: "2018 – 2020",
+    highlights: ["GPA 4.72"],
+  },
+];
+
+export interface Experience {
+  title: string;
+  org: string;
+  location?: string;
+  period: string;
+  description: string;
+}
+
+export const experience: Experience[] = [
+  {
+    title: "Video Editor",
+    org: "Democracy Desk",
+    location: "Gulshan, Dhaka",
+    period: "Mar 2026 – Present",
+    description:
+      "Editing long-form documentary-style projects, managing audio syncing, visual pacing, and collaborative pipelines.",
+  },
+  {
+    title: "Organizational Member (Logistics, Operations & Int'l Relations)",
+    org: "UNYSA Bangladesh MUN",
+    location: "Dhanmondi, Dhaka",
+    period: "Jan 2025 – Present",
+    description:
+      "Facilitating cross-border outreach, resource management, and event coordination for national youth programs.",
+  },
+  {
+    title: "IoT QA Engineer",
+    org: "Inovace Technologies",
+    location: "Shahbag, Dhaka",
+    period: "Mar 2025 – Sep 2025",
+    description:
+      "Performed QA testing on Tipsoi (biometric HR platform) prior to enterprise deployment, focusing on functionality and hardware integration.",
+  },
+  {
+    title: "Data Entry Specialist",
+    org: "Nation IT Limited",
+    location: "Savar, Dhaka",
+    period: "Jul 2024 – May 2025",
+    description:
+      "Managed large-scale data processing operations ensuring high accuracy, database tracking, and formatted reporting.",
+  },
+  {
+    title: "Ambassador",
+    org: "Goriber Gadget",
+    location: "Bashundhara, Dhaka",
+    period: "Jul 2024 – Present",
+    description:
+      "Engaged directly with customers to demonstrate and promote consumer tech gadgets, leading negotiations and finding tailored solutions.",
+  },
+  {
+    title: "Key Account Manager",
+    org: "Markshapers 360",
+    location: "Paltan, Dhaka",
+    period: "Jul 2022 – Jun 2024",
+    description:
+      "Acted as primary point of contact for high-value clients, using HubSpot/Salesforce to track account health and bridging communication.",
   },
 ];
 
 /* ---------------------------------------------------------------------------
  * Skills & tools
  * ------------------------------------------------------------------------- */
+export type SkillCategory = "CSE & Technical" | "Creative & Multimedia" | "QA & Analytics" | "Business & Ops";
+
 export interface Skill {
   name: string;
-  category: "Creative" | "Development" | "Analysis";
+  category: SkillCategory;
 }
 
 export const skills: Skill[] = [
-  { name: "Premiere Pro", category: "Creative" },
-  { name: "After Effects", category: "Creative" },
-  { name: "Photoshop", category: "Creative" },
-  { name: "Illustrator", category: "Creative" },
-  { name: "Lightroom", category: "Creative" },
-  { name: "DaVinci Resolve", category: "Creative" },
-  { name: "HTML / CSS", category: "Development" },
-  { name: "JavaScript", category: "Development" },
-  { name: "C", category: "Development" },
-  { name: "C++", category: "Development" },
-  { name: "Next.js", category: "Development" },
-  { name: "Git / GitHub", category: "Development" },
-  { name: "Excel", category: "Analysis" },
-  { name: "Data Entry", category: "Analysis" },
-  { name: "QA / Testing", category: "Analysis" },
-  { name: "Research", category: "Analysis" },
-  { name: "Business Analytics", category: "Analysis" },
+  // CSE & Technical
+  { name: "C", category: "CSE & Technical" },
+  { name: "C++", category: "CSE & Technical" },
+  { name: "HTML / CSS", category: "CSE & Technical" },
+  { name: "JavaScript", category: "CSE & Technical" },
+  { name: "Next.js", category: "CSE & Technical" },
+  { name: "Internet of Things (IoT)", category: "CSE & Technical" },
+  { name: "Git / GitHub", category: "CSE & Technical" },
+  { name: "Technical Troubleshooting", category: "CSE & Technical" },
+
+  // Creative & Multimedia
+  { name: "Premiere Pro", category: "Creative & Multimedia" },
+  { name: "After Effects", category: "Creative & Multimedia" },
+  { name: "Photoshop", category: "Creative & Multimedia" },
+  { name: "Illustrator", category: "Creative & Multimedia" },
+  { name: "Lightroom", category: "Creative & Multimedia" },
+  { name: "Blender", category: "Creative & Multimedia" },
+  { name: "DaVinci Resolve", category: "Creative & Multimedia" },
+  { name: "Color Grading", category: "Creative & Multimedia" },
+  { name: "Visual Storytelling", category: "Creative & Multimedia" },
+  { name: "Videography", category: "Creative & Multimedia" },
+
+  // QA & Analytics
+  { name: "QA & Product Testing", category: "QA & Analytics" },
+  { name: "Data Accuracy", category: "QA & Analytics" },
+  { name: "Reporting", category: "QA & Analytics" },
+  { name: "Analytics", category: "QA & Analytics" },
+  { name: "CRM (HubSpot, Salesforce)", category: "QA & Analytics" },
+  { name: "MS Excel", category: "QA & Analytics" },
+
+  // Business & Ops
+  { name: "Key Account Management", category: "Business & Ops" },
+  { name: "Client Relations", category: "Business & Ops" },
+  { name: "Social Media Strategy", category: "Business & Ops" },
+  { name: "Logistics", category: "Business & Ops" },
+  { name: "Resource Coordination", category: "Business & Ops" },
+  { name: "Workflow Optimization", category: "Business & Ops" },
+];
+
+/* ---------------------------------------------------------------------------
+ * Testimonials
+ * ------------------------------------------------------------------------- */
+export interface Testimonial {
+  id: string;
+  quote: string;
+  name: string;
+  role: string;
+  company?: string;
+  /** Two-letter initials used for the gradient avatar placeholder. */
+  initials: string;
+}
+
+export const testimonials: Testimonial[] = [
+  {
+    id: "t1",
+    quote:
+      "Elham delivered our brand video well ahead of schedule and nailed the tone from the first cut. The colour grade alone made our social engagement jump noticeably. I'd work with him again without hesitation.",
+    name: "Nadia Rahman",
+    role: "Marketing Director",
+    company: "Nexus Creatives BD",
+    initials: "NR",
+  },
+  {
+    id: "t2",
+    quote:
+      "He picked up our QA backlog when we were critically understaffed and had everything documented and regression-tested within the week. Methodical, fast, and zero drama — exactly what a release crunch needs.",
+    name: "Tariq Hossain",
+    role: "Engineering Lead",
+    company: "SoftEdge Systems",
+    initials: "TH",
+  },
+  {
+    id: "t3",
+    quote:
+      "The logo set Elham designed for our rebrand is exactly what we needed — clean geometry, versatile across every format, and with a personality that actually reflects who we are. Exceeded expectations.",
+    name: "Sadia Islam",
+    role: "Founder",
+    company: "Studio Mizan",
+    initials: "SI",
+  },
+  {
+    id: "t4",
+    quote:
+      "Worked with Elham on a university research project involving large data sets and visualisations. He's precise, proactive about surfacing issues early, and communicates clearly at every step.",
+    name: "Dr. Karim Uddin",
+    role: "Associate Professor",
+    company: "UITS",
+    initials: "KU",
+  },
 ];
 
 /* ---------------------------------------------------------------------------
@@ -282,5 +461,6 @@ export const navItems: NavItem[] = [
   { label: "Expertise", href: "#services", index: "02" },
   { label: "Work", href: "#work", index: "03" },
   { label: "Skills", href: "#skills", index: "04" },
-  { label: "Contact", href: "#contact", index: "05" },
+  { label: "Testimonials", href: "#testimonials", index: "05" },
+  { label: "Contact", href: "#contact", index: "06" },
 ];

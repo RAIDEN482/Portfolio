@@ -21,6 +21,8 @@ interface MagneticButtonProps {
   cursorLabel?: string;
   type?: "button" | "submit" | "reset";
   disabled?: boolean;
+  /** When set, the linked file is downloaded rather than navigated to. */
+  download?: boolean | string;
 }
 
 export function MagneticButton({
@@ -32,6 +34,7 @@ export function MagneticButton({
   cursorLabel,
   type,
   disabled,
+  download,
 }: MagneticButtonProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState({ x: 0, y: 0 });
@@ -67,6 +70,7 @@ export function MagneticButton({
         onClick={onClick}
         type={type}
         disabled={disabled}
+        download={download}
         className={cn(
           "group relative inline-flex items-center justify-center overflow-hidden rounded-full px-7 py-3.5 text-sm font-medium transition-colors",
           className

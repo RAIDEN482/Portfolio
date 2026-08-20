@@ -13,6 +13,7 @@ import { Hero } from "@/components/sections/hero";
 import { About } from "@/components/sections/about";
 import { Services } from "@/components/sections/services";
 import { Skills } from "@/components/sections/skills";
+import { Testimonials } from "@/components/sections/testimonials";
 import { Contact } from "@/components/sections/contact";
 
 // Projects pulls in GSAP + ScrollTrigger purely to drive its desktop-only
@@ -34,6 +35,7 @@ export default function Home() {
         <Services />
         <Projects />
         <Skills />
+        <Testimonials />
         <Contact />
       </main>
       <Footer />
