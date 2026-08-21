@@ -48,7 +48,7 @@ export const profile = {
    * Drop your CV at public/resume.pdf and this enables the Download CV
    * button in the hero section.
    */
-  resumeUrl: "/resume.pdf",
+  resumeUrl: "/Full_Resume.pdf",
   subtitle:
     "I craft compelling visuals and build functional digital experiences — from stunning video productions and graphic designs to technical solutions and automation.",
   bio: [
