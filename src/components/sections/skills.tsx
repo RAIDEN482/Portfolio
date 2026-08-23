@@ -2,10 +2,8 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Download } from "lucide-react";
-import { skills, education, experience, type SkillCategory, profile } from "@/lib/data";
+import { skills, education, experience, type SkillCategory } from "@/lib/data";
 import { AnimatedSection } from "@/components/ui/animated-section";
-import { MagneticButton } from "@/components/ui/magnetic-button";
 import { cn } from "@/lib/utils";
 
 const TABS: ("All" | SkillCategory)[] = [
@@ -33,7 +31,7 @@ export function Skills() {
             <span className="font-mono text-xs text-[var(--color-accent-2)]">04</span>
             <span className="h-px flex-1 max-w-16 bg-[var(--color-border-strong)]" />
             <span className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--color-ink-muted)]">
-              Skills & CV
+              Skills & Experience
             </span>
           </div>
         </AnimatedSection>
@@ -153,19 +151,6 @@ export function Skills() {
           </AnimatedSection>
 
         </div>
-
-        {/* Download CV CTA */}
-        <AnimatedSection className="mt-24 text-center">
-          <MagneticButton
-            href={profile.resumeUrl}
-            cursorLabel="Download"
-            download
-            className="border border-[var(--color-border-strong)] text-[var(--color-ink)] hover:bg-[var(--color-surface)]"
-          >
-            <Download size={15} className="mr-1.5" />
-            Download Full Resume
-          </MagneticButton>
-        </AnimatedSection>
       </div>
     </section>
   );

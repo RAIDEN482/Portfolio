@@ -460,7 +460,7 @@ export const navItems: NavItem[] = [
   { label: "About", href: "#about", index: "01" },
   { label: "Expertise", href: "#services", index: "02" },
   { label: "Work", href: "#work", index: "03" },
-  { label: "Skills & CV", href: "#skills", index: "04" },
+  { label: "Skills", href: "#skills", index: "04" },
   { label: "Testimonials", href: "#testimonials", index: "05" },
   { label: "Contact", href: "#contact", index: "06" },
 ];
