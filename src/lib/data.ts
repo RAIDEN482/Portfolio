@@ -169,13 +169,31 @@ export const services: Service[] = [
 /* ---------------------------------------------------------------------------
  * Projects / featured work
  * ------------------------------------------------------------------------- */
+export interface ProjectCaseStudy {
+  client: string;
+  role: string;
+  summary: string;
+  challenge: string;
+  solution: string;
+  highlights: string[];
+  deliverables: string[];
+  palette?: { label: string; hex: string }[];
+  /**
+   * Optional screenshots placed under public/images/projects/.
+   * When omitted, the modal displays a clean design-system overview card.
+   */
+  gallery?: { src: string; alt: string; caption?: string }[];
+  note?: string;
+}
+
 export interface Project {
   id: string;
   title: string;
   description: string;
   category: string;
   tags: string[];
-  href: string;
+  /** External repo or live URL. Optional when `caseStudy` is provided. */
+  href?: string;
   year: string;
   /** Gradient used for the placeholder cover when no `image` is supplied. */
   gradient: [string, string];
@@ -186,20 +204,83 @@ export interface Project {
    * your real image. Leave it out (or undefined) to keep the gradient.
    */
   image?: string;
+  /** Optional in-page case study modal (great for private or client work). */
+  caseStudy?: ProjectCaseStudy;
 }
 
 export const projects: Project[] = [
   {
-    id: "cv-site",
-    title: "CV — Personal Site",
+    id: "sentilytics",
+    title: "Sentilytics",
     description:
-      "A clean, static personal CV/portfolio site built from scratch with semantic HTML and hand-rolled CSS.",
-    category: "Web Development",
-    tags: ["HTML", "CSS", "Personal Branding"],
-    href: "https://github.com/RAIDEN482/CV",
-    year: "2024",
-    gradient: ["#7C5CFF", "#3FE0C5"],
-    image: "/images/projects/cv-site.jpg",
+      "Full-stack AI sentiment analysis platform with a three-tier hybrid NLP engine (VADER, OpenAI, spaCy), async Celery/Redis batch processing, JWT auth, and a real-time Next.js analytics dashboard.",
+    category: "Full-Stack AI & NLP",
+    tags: ["Next.js", "FastAPI", "PostgreSQL", "NLP"],
+    href: "https://github.com/RAIDEN482/Sentilytics",
+    year: "2026",
+    gradient: ["#1565C0", "#00BCD4"],
+  },
+  {
+    id: "shustho",
+    title: "Shustho (সুস্থ)",
+    description:
+      "Privacy-first, bilingual (Bangla & English) reproductive health tracker built as an offline-first Flutter app (Riverpod, Hive, Drift/SQLite, TFLite) paired with a Next.js landing website.",
+    category: "Mobile & Web App",
+    tags: ["Flutter", "Next.js", "i18n", "Offline-First"],
+    href: "https://github.com/RAIDEN482/Sustho",
+    year: "2026",
+    gradient: ["#E94560", "#58A6FF"],
+  },
+  {
+    id: "pixelbones-bot",
+    title: "Pixelbones Bot",
+    description:
+      "Modular Discord bot consolidating five standalone scripts into one cog-based system with SQLite persistence, artist dashboards, asset browsing, DM notices, bilingual moderation, AI chat, and a web command center.",
+    category: "Automation & AI",
+    tags: ["Python", "discord.py", "SQLite", "OpenAI"],
+    href: "https://github.com/RAIDEN482/Discord_Bot",
+    year: "2026",
+    gradient: ["#F04E23", "#9333EA"],
+  },
+  {
+    id: "hesoyam-gfx",
+    title: "Hesoyam GFX Portfolio",
+    description:
+      "Custom single-page brutalist/Y2K portfolio site designed for a Dhaka graphic artist, featuring a terminal boot preloader, responsive artwork gallery with lightbox, and custom typography.",
+    category: "Client Web Design",
+    tags: ["HTML / CSS", "JavaScript", "UI Design"],
+    year: "2026",
+    gradient: ["#FF6B6B", "#7C5CFF"],
+    caseStudy: {
+      client: "Azmain Alif — Hesoyam GFX",
+      role: "Web Designer & Front-End Developer",
+      summary:
+        "A bespoke dark-mode portfolio built for Dhaka-based graphic artist Azmain Alif (Hesoyam GFX), showcasing brutalist, Y2K, and dark gothic poster design, streetwear graphics, and editorial work inside an editorial web experience.",
+      challenge:
+        "Present dozens of heavy, high-resolution poster artworks cleanly without hurting page load speed or distracting from the visual identity of the artist.",
+      solution:
+        "Designed a structured CSS design system anchored by a single-page scroll layout, lazy-loaded gallery thumbnails, and an accessible full-resolution lightbox modal that swaps in high-res assets only on demand.",
+      highlights: [
+        "Terminal-style boot preloader with timed line animations, fade-out, and screen-reader-safe markup.",
+        "Single-page navigation using IntersectionObserver for scroll-reveal effects and active section highlighting.",
+        "Full-resolution lightbox gallery with prev/next looping, keyboard controls, Escape dismissal, and focus restoration.",
+        "Responsive 4:5 poster grid scaling cleanly across mobile, tablet, desktop, and wide viewports.",
+        "Dedicated design-system tokens (#0A0A0A obsidian base, #C21807 crimson accent, custom display typography) plus standalone Privacy and Terms pages.",
+      ],
+      deliverables: [
+        "Design System Tokens",
+        "Responsive Website",
+        "Lightbox Gallery",
+        "Legal Pages",
+      ],
+      palette: [
+        { label: "Obsidian Base", hex: "#0A0A0A" },
+        { label: "Surface", hex: "#141414" },
+        { label: "Crimson Accent", hex: "#C21807" },
+        { label: "Off-White Ink", hex: "#F5F5F0" },
+      ],
+      note: "Client work preview — source code and full-resolution client artwork are kept private. Compressed UI screenshots can be added to public/images/projects/ and listed in caseStudy.gallery whenever ready.",
+    },
   },
   {
     id: "graphics-lab",
@@ -212,42 +293,6 @@ export const projects: Project[] = [
     year: "2024",
     gradient: ["#3FE0C5", "#7C5CFF"],
     image: "/images/projects/graphics-lab.jpg",
-  },
-  {
-    id: "c-programming",
-    title: "C Programming",
-    description:
-      "Foundational C programming exercises — from control flow to pointers, memory, and modular functions.",
-    category: "Programming",
-    tags: ["C", "Fundamentals", "Logic Building"],
-    href: "https://github.com/RAIDEN482/C-Programming",
-    year: "2023",
-    gradient: ["#7C5CFF", "#FFB84D"],
-    image: "/images/projects/c-programming.jpg",
-  },
-  {
-    id: "grading-system",
-    title: "Grading System",
-    description:
-      "A shell-driven academic grading system that automates score calculation and grade assignment.",
-    category: "Automation",
-    tags: ["Shell", "Automation", "Scripting"],
-    href: "https://github.com/RAIDEN482/Gradding-System",
-    year: "2023",
-    gradient: ["#3FE0C5", "#FFB84D"],
-    image: "/images/projects/grading-system.jpg",
-  },
-  {
-    id: "logo-collection",
-    title: "Logo Design Collection",
-    description:
-      "A curated set of logo marks exploring geometry, negative space, and brand storytelling.",
-    category: "Graphic Design",
-    tags: ["Logo Design", "Illustrator", "Branding"],
-    href: "https://github.com/RAIDEN482",
-    year: "2025",
-    gradient: ["#3FE0C5", "#FF6B6B"],
-    image: "/images/projects/logo-collection.jpg",
   },
 ];
 
@@ -359,9 +404,16 @@ export const skills: Skill[] = [
   // CSE & Technical
   { name: "C", category: "CSE & Technical" },
   { name: "C++", category: "CSE & Technical" },
+  { name: "Python", category: "CSE & Technical" },
   { name: "HTML / CSS", category: "CSE & Technical" },
   { name: "JavaScript", category: "CSE & Technical" },
+  { name: "TypeScript", category: "CSE & Technical" },
   { name: "Next.js", category: "CSE & Technical" },
+  { name: "Tailwind CSS", category: "CSE & Technical" },
+  { name: "FastAPI", category: "CSE & Technical" },
+  { name: "Flutter", category: "CSE & Technical" },
+  { name: "PostgreSQL & SQLite", category: "CSE & Technical" },
+  { name: "Redis & Celery", category: "CSE & Technical" },
   { name: "Internet of Things (IoT)", category: "CSE & Technical" },
   { name: "Git / GitHub", category: "CSE & Technical" },
   { name: "Technical Troubleshooting", category: "CSE & Technical" },
